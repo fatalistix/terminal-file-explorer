@@ -3,9 +3,13 @@ package model
 type ContentType int
 
 const (
-	EmptyContentType     ContentType = iota
-	DirectoryContentType ContentType = iota
-	TextContentType      ContentType = iota
+	EmptyContentType ContentType = iota
+	DirectoryContentType
+	TextContentType
+)
+
+const (
+	NoSelection = -1
 )
 
 type Content interface {

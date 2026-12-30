@@ -5,5 +5,6 @@ type Directory struct {
 }
 
 type DirectoryEntry struct {
-	Name string
+	Name  string
+	IsDir bool
 }

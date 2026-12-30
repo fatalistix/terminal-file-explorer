@@ -2,11 +2,12 @@ package directory
 
 import (
 	"fmt"
+	"io"
+
 	"github.com/charmbracelet/bubbles/list"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 	"github.com/fatalistix/terminal-file-explorer/internal/model"
-	"io"
 )
 
 var (
@@ -52,15 +53,15 @@ func (d itemDelegate) Render(w io.Writer, m list.Model, index int, listItem list
 	}
 }
 
-func (_ itemDelegate) Height() int {
+func (itemDelegate) Height() int {
 	return 1
 }
 
-func (_ itemDelegate) Spacing() int {
+func (itemDelegate) Spacing() int {
 	return 0
 }
 
-func (_ itemDelegate) Update(_ tea.Msg, _ *list.Model) tea.Cmd {
+func (itemDelegate) Update(_ tea.Msg, _ *list.Model) tea.Cmd {
 	return nil
 }
 
@@ -77,6 +78,7 @@ func newBase(d model.Directory) *directoryBase {
 	l.SetShowStatusBar(false)
 	l.SetShowFilter(false)
 	l.ResetSelected()
+	l.ResetFilter()
 
 	return &directoryBase{
 		list: l,
